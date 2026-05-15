@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "NUAA Replay Downloader",
+  "version": "0.1.0",
+  "description": "Capture and batch download MP4 replay videos from pages you can already access on ft.nuaa.edu.cn.",
+  "permissions": [
+    "downloads",
+    "storage",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "http://ft.nuaa.edu.cn/*",
+    "https://ft.nuaa.edu.cn/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://ft.nuaa.edu.cn/*",
+        "https://ft.nuaa.edu.cn/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/page-hook.js"
+      ],
+      "matches": [
+        "http://ft.nuaa.edu.cn/*",
+        "https://ft.nuaa.edu.cn/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "NUAA Replay Downloader"
+  }
+}
